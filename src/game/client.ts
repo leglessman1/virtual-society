@@ -30,7 +30,7 @@ export class GameClient {
   private readonly boxes = worldCollisionBoxes();
   private readonly spots = interactables();
   private readonly remotes = new Map<string, RemoteAvatar>();
-  private readonly clock = new THREE.Clock();
+  private lastFrame = performance.now();
 
   private playerId = "";
   private playerName = "";
@@ -110,8 +110,7 @@ export class GameClient {
         const me = msg.players.find((p) => p.id === msg.id);
         if (me) this.pos.set(me.x, 0, me.z);
         this.hud.enterWorld(name);
-        this.hud.toast(`Welcome to Rivermoor, ${name}.`);
-        this.canvas.requestPointerLock();
+        this.hud.toast(`Welcome to Rivermoor, ${name}. Click the world to look around.`);
         return;
       }
       if (msg.type === "snapshot") {
@@ -129,12 +128,14 @@ export class GameClient {
   }
 
   private frame(): void {
-    const dt = Math.min(0.05, this.clock.getDelta());
+    const now = performance.now();
+    const dt = Math.min(0.05, (now - this.lastFrame) / 1000);
+    this.lastFrame = now;
     if (this.joined) this.updateLocal(dt);
     this.syncRemotes(dt);
     if (this.you && this.town) {
       this.hud.render(this.playerName, this.you, this.town, this.players);
-      this.world.updateUtilities(this.town.power, this.town.water, this.clock.elapsedTime);
+      this.world.updateUtilities(this.town.power, this.town.water, now / 1000);
     }
     this.updatePrompt();
     this.camera.position.set(this.pos.x, EYE_HEIGHT, this.pos.z);
