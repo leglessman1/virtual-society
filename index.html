@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Virtual Society</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231b1710'/><rect x='3' y='6' width='10' height='7' fill='%23d7b15a'/></svg>" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game"></canvas>
+
+      <div id="join-screen">
+        <div class="join-card">
+          <p class="eyebrow">Town of Rivermoor</p>
+          <h1>Virtual Society</h1>
+          <p class="lede">
+            A shared civic life-sim. Work a daily duty, keep the lights and water
+            running, and try not to go hungry.
+          </p>
+          <label for="name-input">Display name</label>
+          <input id="name-input" maxlength="18" autocomplete="nickname" placeholder="Your name in town" />
+          <button id="join-btn" type="button">Enter town</button>
+          <p id="join-error" class="error" hidden></p>
+          <p class="hint">WASD move · mouse look · E interact · F eat · Esc unlock cursor</p>
+        </div>
+      </div>
+
+      <div id="hud" hidden>
+        <div class="hud-top">
+          <section class="panel" id="personal-panel">
+            <h2>Citizen</h2>
+            <div class="stat-row"><span>Name</span><strong id="stat-name">—</strong></div>
+            <div class="stat-row"><span>Money</span><strong id="stat-money">$0</strong></div>
+            <div class="stat-row"><span>Food</span><strong id="stat-food">0</strong></div>
+            <div class="stat-row"><span>Hunger</span><strong id="stat-hunger">100</strong></div>
+            <div class="bar"><div id="hunger-fill"></div></div>
+            <div class="stat-row"><span>Duty today</span><strong id="stat-duty">Pending</strong></div>
+            <p id="starve-warning" class="warn" hidden>Starving — movement slowed. Eat food (F) or buy some at the Market.</p>
+          </section>
+
+          <section class="panel clock-panel">
+            <h2>Town clock</h2>
+            <div id="stat-day" class="clock-day">Day 1</div>
+            <div id="stat-clock" class="clock-time">08:00</div>
+            <p class="muted">1 game day = 4 real minutes</p>
+          </section>
+
+          <section class="panel" id="town-panel">
+            <h2>Town utilities</h2>
+            <div class="stat-row"><span>Power</span><strong id="stat-power">100</strong></div>
+            <div class="bar power"><div id="power-fill"></div></div>
+            <div class="stat-row"><span>Water</span><strong id="stat-water">100</strong></div>
+            <div class="bar water"><div id="water-fill"></div></div>
+            <div class="stat-row"><span>Online</span><strong id="stat-online">1</strong></div>
+            <div class="stat-row"><span>Duties today</span><strong id="stat-duties-town">0</strong></div>
+            <p id="utility-warning" class="warn" hidden></p>
+            <ul id="player-list"></ul>
+          </section>
+        </div>
+
+        <div id="crosshair"></div>
+        <div id="prompt" hidden></div>
+        <div id="toasts"></div>
+        <div id="help-strip">WASD move · mouse look · E interact · F eat · click canvas to capture mouse</div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
