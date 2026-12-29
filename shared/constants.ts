@@ -23,7 +23,7 @@ export const FOOD_HUNGER_RESTORE = 42;
 export const MAX_HUNGER = 100;
 
 /** Hunger lost per game hour. */
-export const HUNGER_PER_GAME_HOUR = 7.5;
+export const HUNGER_PER_GAME_HOUR = 4.2;
 
 export const UTILITY_MAX = 100;
 export const POWER_DECAY_PER_GAME_HOUR = 1.15;

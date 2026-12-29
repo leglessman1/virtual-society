@@ -17,6 +17,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html,
 body,
 #app {
@@ -124,22 +128,23 @@ button {
 
 .hud-top {
   display: grid;
-  grid-template-columns: minmax(220px, 280px) 1fr minmax(220px, 280px);
-  gap: 12px;
-  padding: 12px;
+  grid-template-columns: minmax(200px, 250px) 1fr minmax(200px, 250px);
+  gap: 10px;
+  padding: 10px;
+  align-items: start;
 }
 
 .panel {
   pointer-events: none;
-  padding: 12px 14px;
+  padding: 8px 10px;
   border: 1px solid var(--line);
   background: var(--panel);
   backdrop-filter: blur(8px);
 }
 
 .panel h2 {
-  margin-bottom: 8px;
-  font-size: 12px;
+  margin-bottom: 6px;
+  font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent);
@@ -147,17 +152,17 @@ button {
 
 .clock-panel {
   justify-self: center;
-  min-width: 220px;
+  min-width: 180px;
   text-align: center;
 }
 
 .clock-day {
-  font-size: 14px;
+  font-size: 13px;
   color: var(--muted);
 }
 
 .clock-time {
-  font-size: 32px;
+  font-size: 26px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -165,7 +170,7 @@ button {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  margin: 4px 0;
+  margin: 2px 0;
   font-size: 13px;
 }
 

@@ -83,11 +83,11 @@ export function createWorld(): WorldView {
   const updateUtilities = (power: number, water: number, time: number) => {
     const p = power / 100;
     const flicker = power < 40 ? 0.72 + Math.sin(time * 18) * 0.18 + Math.sin(time * 41) * 0.1 : 1;
-    const lightFactor = Math.max(0.12, p) * flicker;
-    ambient.intensity = 0.18 + 0.4 * lightFactor;
-    sun.intensity = 0.25 + 0.85 * lightFactor;
+    const lightFactor = Math.max(0.28, p) * flicker;
+    ambient.intensity = 0.22 + 0.4 * lightFactor;
+    sun.intensity = 0.3 + 0.85 * lightFactor;
     for (const lamp of lamps) lamp.intensity = 1.6 * lightFactor;
-    for (const lamp of interiorLights) lamp.intensity = 1.35 * lightFactor;
+    for (const lamp of interiorLights) lamp.intensity = 1.8 * Math.max(0.45, lightFactor);
     const waterMat = fountainWater.material as THREE.MeshLambertMaterial;
     waterMat.color.set(water < 35 ? 0x6d7a62 : 0x4f9ec4);
     fountainWater.scale.y = water < 20 ? 0.25 : 1;

@@ -278,12 +278,12 @@ function makeNameplate(name: string): THREE.Sprite {
   ctx.fillStyle = "rgba(10,14,12,0.72)";
   ctx.fillRect(16, 12, 224, 40);
   ctx.fillStyle = "#f4ead0";
-  ctx.font = "28px sans-serif";
+  ctx.font = "bold 32px sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText(name, 128, 32);
   const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(canvas), depthTest: false }));
-  sprite.position.y = 2.15;
-  sprite.scale.set(1.8, 0.45, 1);
+  sprite.position.y = 2.35;
+  sprite.scale.set(2.6, 0.65, 1);
   return sprite;
 }
