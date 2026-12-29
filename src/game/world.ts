@@ -7,6 +7,7 @@ export interface WorldView {
   sun: THREE.DirectionalLight;
   ambient: THREE.AmbientLight;
   lamps: THREE.PointLight[];
+  lampBulbs: THREE.Mesh[];
   interiorLights: THREE.PointLight[];
   fountainWater: THREE.Mesh;
   updateUtilities: (power: number, water: number, time: number) => void;
@@ -59,13 +60,16 @@ export function createWorld(): WorldView {
   scene.add(fountainBase, fountainWater);
 
   const lamps: THREE.PointLight[] = [];
+  const lampBulbs: THREE.Mesh[] = [];
   for (const [x, z] of [
     [-8, -8],
     [8, -8],
     [-8, 8],
     [8, 8],
   ] as const) {
-    lamps.push(addLamp(scene, x, z));
+    const lamp = addLamp(scene, x, z);
+    lamps.push(lamp.light);
+    lampBulbs.push(lamp.bulb);
   }
 
   const interiorLights: THREE.PointLight[] = [];
@@ -83,11 +87,16 @@ export function createWorld(): WorldView {
   const updateUtilities = (power: number, water: number, time: number) => {
     const p = power / 100;
     const flicker = power < 40 ? 0.72 + Math.sin(time * 18) * 0.18 + Math.sin(time * 41) * 0.1 : 1;
-    const lightFactor = Math.max(0.28, p) * flicker;
-    ambient.intensity = 0.22 + 0.4 * lightFactor;
-    sun.intensity = 0.3 + 0.85 * lightFactor;
-    for (const lamp of lamps) lamp.intensity = 1.6 * lightFactor;
-    for (const lamp of interiorLights) lamp.intensity = 1.8 * Math.max(0.45, lightFactor);
+    const lightFactor = Math.max(0.18, p) * flicker;
+    ambient.intensity = 0.16 + 0.42 * lightFactor;
+    sun.intensity = 0.18 + 0.95 * lightFactor;
+    hemi.intensity = 0.12 + 0.28 * lightFactor;
+    for (const lamp of lamps) lamp.intensity = 1.8 * lightFactor;
+    for (const bulb of lampBulbs) {
+      const mat = bulb.material as THREE.MeshBasicMaterial;
+      mat.color.setRGB(0.35 + 0.65 * lightFactor, 0.28 + 0.6 * lightFactor, 0.16 + 0.5 * lightFactor);
+    }
+    for (const lamp of interiorLights) lamp.intensity = 1.8 * Math.max(0.4, lightFactor);
     const waterMat = fountainWater.material as THREE.MeshLambertMaterial;
     waterMat.color.set(water < 35 ? 0x6d7a62 : 0x4f9ec4);
     fountainWater.scale.y = water < 20 ? 0.25 : 1;
@@ -96,7 +105,7 @@ export function createWorld(): WorldView {
     scene.fog = new THREE.Fog(scene.background, 32, 88);
   };
 
-  return { scene, sun, ambient, lamps, interiorLights, fountainWater, updateUtilities };
+  return { scene, sun, ambient, lamps, lampBulbs, interiorLights, fountainWater, updateUtilities };
 }
 
 function addPath(scene: THREE.Scene, x: number, z: number, w: number, d: number): void {
@@ -109,7 +118,7 @@ function addPath(scene: THREE.Scene, x: number, z: number, w: number, d: number)
   scene.add(mesh);
 }
 
-function addLamp(scene: THREE.Scene, x: number, z: number): THREE.PointLight {
+function addLamp(scene: THREE.Scene, x: number, z: number): { light: THREE.PointLight; bulb: THREE.Mesh } {
   const pole = new THREE.Mesh(
     new THREE.CylinderGeometry(0.08, 0.1, 3.2, 8),
     new THREE.MeshLambertMaterial({ color: 0x2d3338 }),
@@ -123,7 +132,7 @@ function addLamp(scene: THREE.Scene, x: number, z: number): THREE.PointLight {
   const light = new THREE.PointLight(0xffe2a8, 1.6, 14, 2);
   light.position.set(x, 3.2, z);
   scene.add(pole, bulb, light);
-  return light;
+  return { light, bulb };
 }
 
 function addBuilding(scene: THREE.Scene, b: BuildingDef): THREE.PointLight[] {
